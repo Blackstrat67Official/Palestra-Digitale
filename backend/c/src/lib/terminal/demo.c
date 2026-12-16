@@ -71,7 +71,8 @@ static void add_logs(sqlite3 *db, const char *user, const char *program, int day
     int n = cJSON_GetArraySize(days), k = 0;
     if (n == 0) { cJSON_Delete(days); return; }
 
-    for (int ago = days_back; ago >= 1; ago -= every + (ago % 3 == 0 ? 1 : 0)) {
+    /* si parte da ieri e si va indietro, cosi' la settimana corrente ha gia' qualche allenamento */
+    for (int ago = 1; ago <= days_back; ago += every + (ago % 3 == 0 ? 1 : 0)) {
         cJSON *d = cJSON_GetArrayItem(days, k % n);
         char id[37], mod[24], hour[24];
         db_new_id(id);

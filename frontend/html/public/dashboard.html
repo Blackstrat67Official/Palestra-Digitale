@@ -3,61 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Palestra Digitale</title>
+    <title>Palestra Digitale</title>
+    <link rel="icon" href="./imgs/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./css/style.css">
-    <style>
-        /* Aggiustamento per la navbar fissa */
-        body { 
-            padding-top: 80px; 
-            background-color: var(--bg-body);
-        }
-        .dashboard-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            min-height: calc(100vh - 80px);
-        }
-        .loader-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 50vh;
-            color: var(--text-muted);
-            font-size: 1.2rem;
-        }
-    </style>
 </head>
 <body>
+    <div class="app">
+        <aside class="sidebar">
+            <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span>PalestraDigitale</a>
+            <nav class="side-nav" id="app-nav" aria-label="Menu principale"></nav>
+            <div class="side-user" id="side-user"></div>
+        </aside>
 
-    <!-- BARRA DI NAVIGAZIONE -->
-    <nav class="navbar" style="width: 100%; position: fixed; top: 0; left: 0; right: 0; z-index: 100;">
-        <div class="container">
-            <a href="index.html" class="logo">PalestraDigitale</a>
-            <div class="nav-links">
-                <!-- Link nascosti nella dashboard per focalizzare l'utente, lasciamo solo il menu profilo -->
-                <div class="user-menu-wrapper" id="user-menu-wrapper">
-                    <a href="#" class="icon-btn" id="user-icon-btn" title="Menu utente">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-                    </a>
-                </div>
+        <main class="app-main">
+            <div class="mobile-top">
+                <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span>PalestraDigitale</a>
+                <button class="btn btn-quiet btn-sm" onclick="PD.logout()">Esci</button>
             </div>
-        </div>
-    </nav>
+            <div id="view" class="view" aria-live="polite"></div>
+        </main>
+    </div>
 
-    <!-- INVOLUCRO DINAMICO DELLE VISTE -->
-    <main class="dashboard-container" id="dashboard-content">
-        <div class="loader-container">
-            <div>Caricamento area personale in corso...</div>
-        </div>
-    </main>
-
-    <!-- Script Base -->
+    <!-- Base -->
     <script src="./scripts/config.js"></script>
-    <script src="./scripts/navbar.js"></script>
-    <!-- Script di Routing della Dashboard -->
-    <script src="./scripts/dashboard.js"></script>
+    <script src="./scripts/api.js"></script>
+    <script src="./scripts/ui.js"></script>
+    <script src="./scripts/app.js"></script>
+    <!-- Viste -->
+    <script src="./scripts/views/common.js"></script>
+    <script src="./scripts/views/client.js"></script>
+    <script src="./scripts/views/professional.js"></script>
+    <script src="./scripts/views/admin.js"></script>
 </body>
 </html>

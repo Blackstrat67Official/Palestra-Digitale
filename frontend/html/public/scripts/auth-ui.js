@@ -1,27 +1,8 @@
 /* Utility condivise per le pagine di login e registrazione */
 
-// fetch con timeout: se il server non risponde entro `ms` la richiesta viene annullata
-async function fetchWithTimeout(url, options = {}, ms = 15000) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), ms);
-    console.info('[auth] richiesta a:', url);
-    try {
-        return await fetch(url, { ...options, signal: controller.signal });
-    } catch (err) {
-        if (err.name === 'AbortError') {
-            const e = new Error(`Il server non risponde (${url}). Controlla che sia avviato e che l'indirizzo in config.js sia corretto.`);
-            e.isTimeout = true;
-            throw e;
-        }
-        throw err;
-    } finally {
-        clearTimeout(timer);
-    }
-}
-
 // Mostra un messaggio di esito (usa textContent: nessun rischio di iniezione HTML)
 function showMessage(box, type, text) {
-    box.className = 'alert alert-' + (type === 'success' ? 'success' : 'error') + ' show';
+    box.className = 'alert alert-' + (type === 'success' ? 'success' : type === 'info' ? 'info' : 'error') + ' show';
     box.textContent = text;
 }
 
@@ -47,3 +28,8 @@ document.querySelectorAll('[data-toggle-password]').forEach((toggle) => {
         toggle.setAttribute('aria-label', show ? 'Nascondi password' : 'Mostra password');
     });
 });
+
+// Se sei gia' loggato non ha senso restare su login/registrazione
+if (PD.session.token && PD.session.user) {
+    window.location.replace('dashboard.html');
+}

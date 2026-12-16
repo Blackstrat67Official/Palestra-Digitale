@@ -52,7 +52,7 @@ void h_register(Ctx *ctx) {
     }
     if (!require_text(ctx, password, "Password", 8, 128)) return;
     if (!require_one_of(ctx, role, "role", "client,trainer,nutritionist")) return;
-    if (!require_one_of(ctx, gender, "gender", "M,F,ND")) return;
+    if (!require_one_of(ctx, gender, "gender", "M,F,ND,Altro")) return;
     if (!require_text(ctx, specialty, "Specializzazione", 0, 120)) return;
 
     if (db_int(ctx->db, "SELECT COUNT(*) FROM users WHERE username = ?", "s", username) > 0) {
@@ -149,7 +149,7 @@ void h_me_update(Ctx *ctx) {
     if (last_name  && !require_text(ctx, last_name, "Cognome", 1, 50)) return;
     if (bio        && !require_text(ctx, bio, "Bio", 0, 600)) return;
     if (specialty  && !require_text(ctx, specialty, "Specializzazione", 0, 120)) return;
-    if (gender     && !require_one_of(ctx, gender, "gender", "M,F,ND")) return;
+    if (gender     && !require_one_of(ctx, gender, "gender", "M,F,ND,Altro")) return;
 
     if (new_pw) {
         if (!require_text(ctx, new_pw, "Nuova password", 8, 128)) return;

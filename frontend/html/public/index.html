@@ -4,103 +4,154 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Palestra Digitale - Your body is our goal</title>
+    <meta name="description" content="Allenati da casa con programmi creati da personal trainer veri, piani alimentari dei nutrizionisti e lo storico dei tuoi progressi.">
+    <link rel="icon" href="./imgs/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
 
-    <!-- GESTIONE DEGLI SFONDI DINAMICI -->
-    <div class="bg-container">
-        <div id="bg-hero" class="bg-layer active" style="background-image: url('imgs/connor_mcgregor.jpg');"></div>
-        <div id="bg-features" class="bg-layer" style="background-image: url('imgs/palestra_al_buio.png');"></div>
+    <!-- Sfondi che cambiano durante lo scroll -->
+    <div class="bg-container" aria-hidden="true">
+        <div id="bg-hero" class="bg-layer active"></div>
+        <div id="bg-features" class="bg-layer"></div>
     </div>
 
-    <!-- BARRA DI NAVIGAZIONE -->
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="container">
-            <div class="logo">PalestraDigitale</div>
+            <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span>PalestraDigitale</a>
             <div class="nav-links">
-                <!-- Nuove opzioni del menu minimale -->
-                <a href="#chi-siamo" class="nav-item">Chi siamo</a>
                 <a href="#servizi" class="nav-item">I nostri servizi</a>
+                <a href="#chi-siamo" class="nav-item">Chi siamo</a>
                 <a href="#contatti" class="nav-item">Contattaci</a>
-                
-                <!-- Icona Profilo/Accesso -->
-                <a href="login.html" class="icon-btn" title="Accedi al tuo account">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
-                </a>
+                <div class="user-menu-wrapper" id="user-menu-wrapper">
+                    <a href="login.html" class="icon-btn" id="user-icon-btn" aria-label="Il tuo account">
+                        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- SEZIONE EROE (Introduzione principale) -->
-    <header class="hero reveal active" id="hero-section">
+    <!-- HERO -->
+    <header class="hero" id="hero-section">
+        <div class="hero-streak" aria-hidden="true"></div>
         <div class="container">
-            <h1>Your body is our goal</h1>
-            <p>
-                Una piattaforma integrata per gestire i tuoi workout, monitorare i progressi 
-                e ricevere consulenze nutrizionali personalizzate direttamente dai professionisti del settore.
-            </p>
+            <h1 class="hero-title">
+                <span class="line"><span>Your body</span></span>
+                <span class="line"><span>is our</span></span>
+                <span class="line"><span>goal</span></span>
+            </h1>
+            <div class="hero-bottom hero-fade">
+                <p class="hero-lead">
+                    Programmi di allenamento scritti da personal trainer, piani alimentari dei nutrizionisti
+                    e lo storico di ogni sessione. Tutto da casa, con un professionista che ti segue davvero.
+                </p>
+                <div class="hero-actions" id="hero-actions">
+                    <a href="register.html" class="btn btn-primary btn-lg">Crea il tuo account</a>
+                    <a href="login.html" class="btn btn-lg">Accedi</a>
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- SEZIONE OBIETTIVI E FUNZIONALITA' -->
-    <section class="section container" id="features-section">
-        <div class="reveal" style="text-align: center; margin-bottom: 50px;">
-            <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Una piattaforma, tre ecosistemi</h2>
-            <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
-                Il nostro sistema connette clienti, personal trainer e nutrizionisti 
-                in un unico ambiente digitale ottimizzato e sicuro.
-            </p>
-        </div>
-
-        <div class="features-grid">
-            
-            <!-- Card 1 -->
-            <div class="feature-card reveal delay-1">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43 1.43-1.43z"/>
-                    </svg>
-                </div>
-                <h3>Allenamento Personalizzato</h3>
-                <p>I trainer possono creare schede di allenamento dettagliate. I clienti consultano gli esercizi, le serie e i tempi di recupero in tempo reale.</p>
+    <!-- SERVIZI -->
+    <section class="section" id="features-section">
+        <div class="container" id="servizi">
+            <div class="section-head reveal">
+                <h2 class="section-title">Cosa trovi dentro</h2>
+                <p class="section-lead">Clienti, personal trainer e nutrizionisti nello stesso posto, con gli stessi dati sotto gli occhi.</p>
             </div>
 
-            <!-- Card 2 -->
-            <div class="feature-card reveal delay-2">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7zm1-11h-2v5c0 .55.45 1 1 1h4v-2h-3V8z"/>
-                    </svg>
+            <div class="services">
+                <div class="service reveal">
+                    <h3>Programmi di allenamento</h3>
+                    <div>
+                        <p>Scegli per obiettivo, livello e durata. Ogni programma è diviso in giorni con esercizi, serie, ripetizioni e recuperi, e ti dice qual è il prossimo allenamento.</p>
+                        <div class="service-tags"><span class="tag">Dimagrimento</span><span class="tag">Massa</span><span class="tag">Tonificazione</span><span class="tag">Resistenza</span></div>
+                    </div>
                 </div>
-                <h3>Piani Nutrizionali</h3>
-                <p>Supporto alimentare dedicato. Ricevi consigli giornalieri e piani strutturati dai nutrizionisti per massimizzare i tuoi risultati fisici.</p>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="feature-card reveal delay-3">
-                <div class="feature-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"/>
-                    </svg>
+                <div class="service reveal">
+                    <h3>Piani alimentari</h3>
+                    <div>
+                        <p>Il tuo nutrizionista ti assegna un piano con i pasti della giornata e ti manda consigli. Tu segni ogni giorno quanto l'hai seguito.</p>
+                    </div>
                 </div>
-                <h3>Analisi dei Progressi</h3>
-                <p>Monitoraggio costante delle metriche. Registra il completamento delle sessioni, il peso corporeo e analizza i dati storici delle tue performance.</p>
+                <div class="service reveal">
+                    <h3>Progressi e storico</h3>
+                    <div>
+                        <p>Ogni sessione registrata entra nel tuo storico: allenamenti a settimana, minuti, giorni di fila. Il tuo professionista vede gli stessi numeri.</p>
+                    </div>
+                </div>
+                <div class="service reveal">
+                    <h3>Chat con il professionista</h3>
+                    <div>
+                        <p>Hai un dubbio su un esercizio o su un pasto? Scrivi direttamente al trainer o al nutrizionista che ti segue.</p>
+                    </div>
+                </div>
             </div>
-
         </div>
     </section>
 
-    <!-- SEZIONE FINALE (Call to Action) -->
-    <section class="section container" style="text-align: center; padding-top: 40px; padding-bottom: 150px;">
-        <div class="reveal">
-            <a href="login.html" class="btn btn-primary" style="font-size: 1.2rem; padding: 16px 40px;">Inizia il tuo percorso</a>
+    <!-- COME FUNZIONA (è una sequenza: i numeri hanno senso) -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="section-title">Come funziona</h2>
+            </div>
+            <div class="steps">
+                <div class="step reveal">
+                    <h3>Scegli un programma</h3>
+                    <p>Filtra il catalogo e acquista il programma adatto a te. Alcuni sono gratuiti.</p>
+                </div>
+                <div class="step reveal">
+                    <h3>Allenati e registra</h3>
+                    <p>Apri il giorno di oggi, fai gli esercizi e segna la sessione con durata e fatica.</p>
+                </div>
+                <div class="step lit reveal">
+                    <h3>Guarda la settimana accendersi</h3>
+                    <p>Ogni allenamento completato accende uno spazio dell'obiettivo settimanale.</p>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- CHI SIAMO -->
+    <section class="section" id="chi-siamo">
+        <div class="container split">
+            <div class="reveal">
+                <h2 class="section-title">Chi siamo</h2>
+                <p class="section-lead">
+                    Palestra Digitale nasce per chi non ha tempo di andare in palestra ma non vuole allenarsi da solo.
+                    Ogni professionista sulla piattaforma viene verificato prima di poter pubblicare programmi o seguire clienti.
+                </p>
+            </div>
+            <div class="reveal">
+                <p class="quote-block">Sei un personal trainer o un nutrizionista? Registrati come professionista: dopo l'approvazione puoi pubblicare i tuoi programmi e seguire i tuoi clienti.</p>
+                <div style="margin-top: 24px; padding-left: 26px;">
+                    <a href="register.html?ruolo=trainer" class="btn">Registrati come professionista</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINALE -->
+    <section class="cta-band">
+        <div class="container reveal">
+            <h2>Il primo allenamento<br>è oggi.</h2>
+            <a href="register.html" class="btn btn-primary btn-lg">Crea il tuo account</a>
+        </div>
+    </section>
+
+    <footer class="site-footer" id="contatti">
+        <div class="container">
+            <span>© Palestra Digitale</span>
+            <span>Scrivici: <a href="mailto:info@palestradigitale.it">info@palestradigitale.it</a></span>
+        </div>
+    </footer>
+
+    <script src="./scripts/config.js"></script>
+    <script src="./scripts/api.js"></script>
+    <script src="./scripts/navbar.js"></script>
     <script src="./scripts/index.js"></script>
 </body>
 </html>
