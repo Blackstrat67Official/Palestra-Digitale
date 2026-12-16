@@ -1,0 +1,15 @@
+# Database locale (contiene dati degli utenti: non va mai nella repo)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# File generati dalla compilazione
+*.o
+*.exe
+backend/c/src/server
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/

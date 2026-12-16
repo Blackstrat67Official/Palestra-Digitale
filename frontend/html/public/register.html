@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrati - Palestra Digitale</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- BARRA DI NAVIGAZIONE -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">PalestraDigitale</a>
+            <div class="nav-links">
+                <a href="index.html#chi-siamo" class="nav-item">Chi siamo</a>
+                <a href="index.html#servizi" class="nav-item">I nostri servizi</a>
+                <a href="index.html#contatti" class="nav-item">Contattaci</a>
+
+                <div class="user-menu-wrapper" id="user-menu-wrapper">
+                    <a href="#" class="icon-btn" id="user-icon-btn" title="Menu utente">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-wrapper">
+        <div class="auth-card auth-card-wide">
+            <h1 class="auth-title">Unisciti a Noi</h1>
+            <p class="auth-subtitle">Crea il tuo account in pochi secondi.</p>
+
+            <form id="register-form" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="first_name">Nome</label>
+                        <input type="text" id="first_name" class="form-control" placeholder="Mario" required autocomplete="given-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="last_name">Cognome</label>
+                        <input type="text" id="last_name" class="form-control" placeholder="Rossi" required autocomplete="family-name">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="mario.rossi@email.com" required autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username univoco</label>
+                        <input type="text" id="username" class="form-control" placeholder="mariorossi99" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Genere</label>
+                        <select id="gender" class="form-control" required>
+                            <option value="ND" selected>Preferisco non specificare</option>
+                            <option value="M">Uomo</option>
+                            <option value="F">Donna</option>
+                            <option value="Altro">Altro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="password">Password sicura</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="password" class="form-control" placeholder="Inserisci password" required autocomplete="new-password">
+                            <button type="button" class="toggle-password" data-toggle-password="password" aria-label="Mostra password" aria-pressed="false">
+                                <svg class="icon-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg class="icon-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                            </button>
+                        </div>
+                        <div class="strength-meter" id="strength-meter" data-level="0">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="strength-label" id="strength-label"></div>
+                        <div class="form-hint">Min. 8 caratteri, 1 lettera maiuscola, 1 numero.</div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="confirm_password">Conferma Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="confirm_password" class="form-control" placeholder="Ripeti password" required autocomplete="new-password">
+                            <button type="button" class="toggle-password" data-toggle-password="confirm_password" aria-label="Mostra password" aria-pressed="false">
+                                <svg class="icon-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg class="icon-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="submit-btn">
+                    <span class="btn-label">Crea Account</span>
+                </button>
+            </form>
+
+            <div id="message-box" class="alert" role="alert" aria-live="polite"></div>
+
+            <div class="auth-footer">
+                Hai già un account? <a href="login.html">Accedi qui</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script Configurazione e Navbar -->
+    <script src="./scripts/config.js"></script>
+    <script src="./scripts/navbar.js"></script>
+    <script src="./scripts/auth-ui.js"></script>
+
+    <script>
+        // Indicatore di robustezza password
+        const pwdInput = document.getElementById('password');
+        const meter = document.getElementById('strength-meter');
+        const meterLabel = document.getElementById('strength-label');
+        const levels = ['', 'Debole', 'Discreta', 'Buona', 'Ottima'];
+
+        pwdInput.addEventListener('input', () => {
+            const v = pwdInput.value;
+            let score = 0;
+            if (v.length >= 8) score++;
+            if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+            if (/\d/.test(v)) score++;
+            if (/[^A-Za-z0-9]/.test(v) || v.length >= 12) score++;
+            if (!v) score = 0;
+            meter.dataset.level = score;
+            meterLabel.textContent = score ? `Sicurezza: ${levels[score]}` : '';
+        });
+
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const msgBox = document.getElementById('message-box');
+
+            const password = pwdInput.value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+
+            const payload = {
+                first_name: document.getElementById('first_name').value.trim(),
+                last_name: document.getElementById('last_name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                username: document.getElementById('username').value.trim(),
+                gender: document.getElementById('gender').value,
+                password: password,
+                isProfessional: false // Utenti normali
+            };
+
+            // Campi obbligatori (il form ha novalidate, quindi li controlliamo qui)
+            if (!payload.first_name || !payload.last_name || !payload.email || !payload.username || !password) {
+                showMessage(msgBox, 'error', 'Compila tutti i campi.');
+                return;
+            }
+
+            if (!document.getElementById('email').checkValidity()) {
+                showMessage(msgBox, 'error', 'Inserisci un indirizzo email valido.');
+                return;
+            }
+
+            // 1. Corrispondenza
+            if (password !== confirmPassword) {
+                showMessage(msgBox, 'error', 'Le password non coincidono.');
+                return;
+            }
+
+            // 2. Password sicura (min 8 char, 1 maiuscola, 1 numero)
+            const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+            if (!passwordRegex.test(password)) {
+                showMessage(msgBox, 'error', 'La password non rispetta i requisiti di sicurezza (Min. 8 caratteri, 1 maiuscola, 1 numero).');
+                return;
+            }
+
+            setLoading(btn, true, 'Creazione in corso...');
+            hideMessage(msgBox);
+
+            try {
+                const response = await fetchWithTimeout(`${CONFIG.API_BASE_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage(msgBox, 'success', `${data.message || 'Registrazione completata!'}\nReindirizzamento alla dashboard...`);
+
+                    // Sessione: se il server restituisce già l'utente lo usiamo,
+                    // altrimenti facciamo il login automatico con le credenziali appena create.
+                    let user = data.user || null;
+                    if (!user) {
+                        try {
+                            const loginRes = await fetchWithTimeout(`${CONFIG.API_BASE_URL}/login`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ username: payload.username, password })
+                            });
+                            if (loginRes.ok) user = (await loginRes.json()).user;
+                        } catch (_) { /* gestito sotto */ }
+                    }
+
+                    if (user) {
+                        localStorage.setItem('gym_user', JSON.stringify(user));
+                        setTimeout(() => window.location.href = 'dashboard.html', 1200);
+                    } else {
+                        // Login automatico non riuscito: mandiamo l'utente al login
+                        setTimeout(() => window.location.href = 'login.html', 1800);
+                    }
+                } else {
+                    showMessage(msgBox, 'error', data.message || 'Errore durante la registrazione.');
+                    setLoading(btn, false, 'Crea Account');
+                }
+            } catch (err) {
+                console.error('[register]', err);
+                showMessage(msgBox, 'error', err.isTimeout ? err.message : 'Impossibile connettersi al server. Riprova più tardi.');
+                setLoading(btn, false, 'Crea Account');
+            }
+        });
+    </script>
+</body>
+</html>

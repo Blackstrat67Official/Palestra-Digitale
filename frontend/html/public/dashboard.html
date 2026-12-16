@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Palestra Digitale</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        /* Aggiustamento per la navbar fissa */
+        body { 
+            padding-top: 80px; 
+            background-color: var(--bg-body);
+        }
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: calc(100vh - 80px);
+        }
+        .loader-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50vh;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DI NAVIGAZIONE -->
+    <nav class="navbar" style="width: 100%; position: fixed; top: 0; left: 0; right: 0; z-index: 100;">
+        <div class="container">
+            <a href="index.html" class="logo">PalestraDigitale</a>
+            <div class="nav-links">
+                <!-- Link nascosti nella dashboard per focalizzare l'utente, lasciamo solo il menu profilo -->
+                <div class="user-menu-wrapper" id="user-menu-wrapper">
+                    <a href="#" class="icon-btn" id="user-icon-btn" title="Menu utente">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- INVOLUCRO DINAMICO DELLE VISTE -->
+    <main class="dashboard-container" id="dashboard-content">
+        <div class="loader-container">
+            <div>Caricamento area personale in corso...</div>
+        </div>
+    </main>
+
+    <!-- Script Base -->
+    <script src="./scripts/config.js"></script>
+    <script src="./scripts/navbar.js"></script>
+    <!-- Script di Routing della Dashboard -->
+    <script src="./scripts/dashboard.js"></script>
+</body>
+</html>

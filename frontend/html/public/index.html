@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palestra Digitale - Your body is our goal</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- GESTIONE DEGLI SFONDI DINAMICI -->
+    <div class="bg-container">
+        <div id="bg-hero" class="bg-layer active" style="background-image: url('imgs/connor_mcgregor.jpg');"></div>
+        <div id="bg-features" class="bg-layer" style="background-image: url('imgs/palestra_al_buio.png');"></div>
+    </div>
+
+    <!-- BARRA DI NAVIGAZIONE -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">PalestraDigitale</div>
+            <div class="nav-links">
+                <!-- Nuove opzioni del menu minimale -->
+                <a href="#chi-siamo" class="nav-item">Chi siamo</a>
+                <a href="#servizi" class="nav-item">I nostri servizi</a>
+                <a href="#contatti" class="nav-item">Contattaci</a>
+                
+                <!-- Icona Profilo/Accesso -->
+                <a href="login.html" class="icon-btn" title="Accedi al tuo account">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SEZIONE EROE (Introduzione principale) -->
+    <header class="hero reveal active" id="hero-section">
+        <div class="container">
+            <h1>Your body is our goal</h1>
+            <p>
+                Una piattaforma integrata per gestire i tuoi workout, monitorare i progressi 
+                e ricevere consulenze nutrizionali personalizzate direttamente dai professionisti del settore.
+            </p>
+        </div>
+    </header>
+
+    <!-- SEZIONE OBIETTIVI E FUNZIONALITA' -->
+    <section class="section container" id="features-section">
+        <div class="reveal" style="text-align: center; margin-bottom: 50px;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Una piattaforma, tre ecosistemi</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+                Il nostro sistema connette clienti, personal trainer e nutrizionisti 
+                in un unico ambiente digitale ottimizzato e sicuro.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            
+            <!-- Card 1 -->
+            <div class="feature-card reveal delay-1">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43 1.43-1.43z"/>
+                    </svg>
+                </div>
+                <h3>Allenamento Personalizzato</h3>
+                <p>I trainer possono creare schede di allenamento dettagliate. I clienti consultano gli esercizi, le serie e i tempi di recupero in tempo reale.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="feature-card reveal delay-2">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7zm1-11h-2v5c0 .55.45 1 1 1h4v-2h-3V8z"/>
+                    </svg>
+                </div>
+                <h3>Piani Nutrizionali</h3>
+                <p>Supporto alimentare dedicato. Ricevi consigli giornalieri e piani strutturati dai nutrizionisti per massimizzare i tuoi risultati fisici.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="feature-card reveal delay-3">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"/>
+                    </svg>
+                </div>
+                <h3>Analisi dei Progressi</h3>
+                <p>Monitoraggio costante delle metriche. Registra il completamento delle sessioni, il peso corporeo e analizza i dati storici delle tue performance.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEZIONE FINALE (Call to Action) -->
+    <section class="section container" style="text-align: center; padding-top: 40px; padding-bottom: 150px;">
+        <div class="reveal">
+            <a href="login.html" class="btn btn-primary" style="font-size: 1.2rem; padding: 16px 40px;">Inizia il tuo percorso</a>
+        </div>
+    </section>
+
+    <script src="./scripts/index.js"></script>
+</body>
+</html>

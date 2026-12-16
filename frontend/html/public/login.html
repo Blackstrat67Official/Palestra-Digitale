@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accedi - Palestra Digitale</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- BARRA DI NAVIGAZIONE (Uguale all'index) -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">PalestraDigitale</a>
+            <div class="nav-links">
+                <a href="index.html#chi-siamo" class="nav-item">Chi siamo</a>
+                <a href="index.html#servizi" class="nav-item">I nostri servizi</a>
+                <a href="index.html#contatti" class="nav-item">Contattaci</a>
+
+                <div class="user-menu-wrapper" id="user-menu-wrapper">
+                    <a href="#" class="icon-btn" id="user-icon-btn" title="Menu utente">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <h1 class="auth-title">Bentornato</h1>
+            <p class="auth-subtitle">Accedi per continuare il tuo allenamento.</p>
+
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Inserisci il tuo username" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" class="form-control" placeholder="Inserisci la tua password" required autocomplete="current-password">
+                        <button type="button" class="toggle-password" data-toggle-password="password" aria-label="Mostra password" aria-pressed="false">
+                            <svg class="icon-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            <svg class="icon-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="submit-btn">
+                    <span class="btn-label">Accedi al tuo account</span>
+                </button>
+            </form>
+
+            <div id="message-box" class="alert" role="alert" aria-live="polite"></div>
+
+            <div class="auth-footer">
+                Non hai ancora un account? <a href="register.html">Registrati ora</a><br>
+                <a href="index.html" class="back-link">&larr; Torna alla Home</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script Configurazione e Navbar -->
+    <script src="./scripts/config.js"></script>
+    <script src="./scripts/navbar.js"></script>
+    <script src="./scripts/auth-ui.js"></script>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const msgBox = document.getElementById('message-box');
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                showMessage(msgBox, 'error', 'Inserisci username e password.');
+                return;
+            }
+
+            setLoading(btn, true, 'Accesso in corso...');
+            hideMessage(msgBox);
+
+            try {
+                const response = await fetchWithTimeout(`${CONFIG.API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage(msgBox, 'success', `Accesso eseguito! Ciao ${data.user.first_name || data.user.username}.`);
+
+                    // Salvataggio della sessione per la Navbar
+                    localStorage.setItem('gym_user', JSON.stringify(data.user));
+
+                    // Reindirizzamento alla Dashboard
+                    setTimeout(() => window.location.href = 'dashboard.html', 1000);
+                } else {
+                    showMessage(msgBox, 'error', data.message || 'Credenziali non valide.');
+                    setLoading(btn, false, 'Accedi al tuo account');
+                }
+            } catch (err) {
+                console.error('[login]', err);
+                showMessage(msgBox, 'error', err.isTimeout ? err.message : 'Impossibile connettersi al server. Riprova più tardi.');
+                setLoading(btn, false, 'Accedi al tuo account');
+            }
+        });
+    </script>
+</body>
+</html>
