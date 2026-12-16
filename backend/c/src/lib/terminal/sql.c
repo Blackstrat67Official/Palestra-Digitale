@@ -4,6 +4,7 @@
 
 // Funzione di callback chiamata da sqlite3_exec per ogni riga restituita (utile per le SELECT)
 static int sql_callback(void *NotUsed, int argc, char **argv, char **azColName) {
+    (void)NotUsed;
     for (int i = 0; i < argc; i++) {
         // Stampa "NomeColonna = Valore"
         printf("    %s = %s\n", azColName[i], argv[i] ? argv[i] : "NULL");

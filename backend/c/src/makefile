@@ -1,6 +1,6 @@
 # Compilatore e flag di base
 CC = gcc
-CFLAGS = -Wall -Wextra -I.
+CFLAGS = -Wall -Wextra -O2 -I.
 
 # Riconoscimento automatico del Sistema Operativo
 ifeq ($(OS),Windows_NT)
@@ -9,17 +9,13 @@ ifeq ($(OS),Windows_NT)
     CLEAN_CMD = del /S /Q *.o server.exe 2>nul || true
 else
     TARGET = server
-    LDFLAGS = -lpthread -ldl 
+    LDFLAGS = -lpthread -ldl -lm
     CLEAN_CMD = rm -f $(OBJS) $(TARGET)
 endif
 
-# Lista aggiornata dei file sorgente del progetto
+# Sorgenti del progetto: main.c + tutti i .c dentro lib/ + librerie esterne
 SRCS = main.c \
-       lib/terminal/sql.c \
-       lib/endpoints/ping.c \
-       lib/endpoints/users.c \
-       lib/utils/json.c \
-       lib/utils/general.c \
+       $(wildcard lib/*/*.c) \
        sqlite3.c \
        cJSON.c
 
@@ -33,6 +29,10 @@ all: $(TARGET)
 $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS) $(LDFLAGS)
 
+# sqlite3.c e' enorme e genera molti warning che non ci riguardano: lo compiliamo a parte
+sqlite3.o: sqlite3.c
+	$(CC) -O2 -I. -c $< -o $@
+
 # Regola per compilare ogni singolo file .c
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -40,3 +40,5 @@ $(TARGET): $(OBJS)
 # Regola per fare pulizia
 clean:
 	$(CLEAN_CMD)
+
+.PHONY: all clean
